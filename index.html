@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Preloader gate: runs before first paint so repeat visits never flash the intro screen.
+     (The only inline script; everything else lives in script.js.) -->
+<script>try{if(!sessionStorage.getItem('drs-intro-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('show-preloader')}catch(e){}</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="only dark" />
+<meta name="darkreader-lock" />
+<title>DRS Hair Studio.</title>
+<meta name="description" content="DRS Hair Studio in Tongaat - hair and nail salon offering ladies' cuts and colour, barber fades, manicures and pedicures. 2A Church St, Tongaat." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="tailwind.config.js"></script>
+
+<!-- Motion: GSAP + ScrollTrigger (cdnjs) and Lenis smooth scroll (jsDelivr; not hosted on cdnjs) -->
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="antialiased">
+
+<!-- ============ PRELOADER (plays once per visit; hidden unless html.show-preloader) ============ -->
+<div id="preloader">
+  <div class="preloader-inner">
+    <img src="redrshairsaloncode/logoWithoutBackground.png" alt="DRS Hair Studio" class="preloader-logo" />
+    <span class="preloader-line" aria-hidden="true"></span>
+  </div>
+  <button type="button" class="preloader-skip focus-ring" aria-label="Skip intro">Skip</button>
+</div>
+
+<div class="grain"></div>
+
+<!-- ============ NAVIGATION (floating glass pill) ============ -->
+<header x-data="{ mobileMenuOpen: false }" x-effect="document.body.style.overflow = mobileMenuOpen ? 'hidden' : ''" class="fixed top-4 inset-x-4 z-50">
+  <nav class="relative z-30 glass-strong max-w-5xl mx-auto rounded-full h-14 pl-5 pr-2 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-3 focus-ring rounded-full" aria-label="DRS Hair Studio, home">
+      <img src="redrshairsaloncode/logoWithoutBackground.png" alt="DRS Logo" class="h-8 w-auto object-contain">
+      <span class="hidden sm:inline md:hidden lg:inline text-[10px] tracking-[0.35em] uppercase text-zinc-300 font-light">Hair Studio</span>
+    </a>
+
+    <!-- Phone-only quick links (Policies + Book stay in the drawer) -->
+    <div class="flex md:hidden items-center gap-4">
+      <a data-nav-link href="#services" class="nav-link text-[11px] tracking-[0.15em] uppercase text-zinc-200 hover:text-white focus-ring rounded-full">Services</a>
+      <a data-nav-link href="#about" class="nav-link text-[11px] tracking-[0.15em] uppercase text-zinc-200 hover:text-white focus-ring rounded-full">About</a>
+      <a data-nav-link href="#visit" class="nav-link text-[11px] tracking-[0.15em] uppercase text-zinc-200 hover:text-white focus-ring rounded-full">Visit</a>
+    </div>
+
+    <div class="hidden md:flex items-center gap-6 lg:gap-8">
+      <a data-nav-link href="#services" class="nav-link text-xs tracking-[0.2em] uppercase text-zinc-300 hover:text-white transition-colors focus-ring rounded-full">Services</a>
+      <a data-nav-link href="#about" class="nav-link text-xs tracking-[0.2em] uppercase text-zinc-300 hover:text-white transition-colors focus-ring rounded-full">About</a>
+      <a data-nav-link href="#visit" class="nav-link text-xs tracking-[0.2em] uppercase text-zinc-300 hover:text-white transition-colors focus-ring rounded-full">Visit</a>
+      <a data-nav-link href="#policies" class="nav-link text-xs tracking-[0.2em] uppercase text-zinc-300 hover:text-white transition-colors focus-ring rounded-full">Policies</a>
+      <a data-book href="https://wa.me/27732437062?text=Hi%20DRS%20Hair%20Studio%2C%20I%27d%20like%20to%20schedule%20an%20appointment." target="_blank" rel="noopener noreferrer" class="glow-btn inline-flex items-center gap-2 whitespace-nowrap text-xs tracking-[0.2em] uppercase text-black bg-white px-5 py-2.5 rounded-full hover:shadow-[0_0_30px_rgba(255,255,255,0.4)] focus-ring"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="shrink-0"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.170-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.690.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.43 9.43 0 0 1-4.8-1.320l-.35-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.45-5.02c0-5.2 4.24-9.44 9.45-9.44a9.4 9.4 0 0 1 6.68 2.77 9.38 9.38 0 0 1 2.76 6.68c0 5.21-4.24 9.44-9.44 9.44zm8.04-17.48A11.3 11.3 0 0 0 12.05.7C5.780.7.68 5.8.68 12.06c0 2 .52 3.96 1.52 5.68L.58 23.7l6.1-1.6a11.33 11.33 0 0 0 5.37 1.37h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.03-1.18-5.89-3.33-8.03z"/></svg>Book Appointment</a>
+    </div>
+
+    <button @click="mobileMenuOpen = !mobileMenuOpen"
+            class="md:hidden w-10 h-10 rounded-full glass-soft flex flex-col items-center justify-center gap-[5px] focus-ring"
+            :aria-expanded="mobileMenuOpen" aria-label="Toggle navigation menu">
+      <span class="block w-4 h-px bg-white transition-transform duration-300" :class="mobileMenuOpen ? 'rotate-45 translate-y-[6px]' : ''"></span>
+      <span class="block w-4 h-px bg-white transition-opacity duration-300" :class="mobileMenuOpen ? 'opacity-0' : 'opacity-100'"></span>
+      <span class="block w-4 h-px bg-white transition-transform duration-300" :class="mobileMenuOpen ? '-rotate-45 -translate-y-[6px]' : ''"></span>
+    </button>
+  </nav>
+
+  <!-- Blurred backdrop (mobile) -->
+  <div x-cloak x-show="mobileMenuOpen" @click="mobileMenuOpen=false"
+       x-transition:enter="transition ease-out duration-300"
+       x-transition:enter-start="opacity-0"
+       x-transition:enter-end="opacity-100"
+       x-transition:leave="transition ease-in duration-200"
+       x-transition:leave-start="opacity-100"
+       x-transition:leave-end="opacity-0"
+       class="md:hidden fixed inset-0 z-10 bg-black/40 backdrop-blur-md" aria-hidden="true"></div>
+
+  <!-- Mobile drawer (slides in from right) -->
+  <div x-cloak x-show="mobileMenuOpen"
+       @keydown.escape.window="mobileMenuOpen=false"
+       x-transition:enter="transition ease-out duration-300"
+       x-transition:enter-start="translate-x-[110%]"
+       x-transition:enter-end="translate-x-0"
+       x-transition:leave="transition ease-in duration-200"
+       x-transition:leave-start="translate-x-0"
+       x-transition:leave-end="translate-x-[110%]"
+       class="md:hidden fixed top-[84px] right-4 bottom-4 z-20 w-4/5 max-w-xs glass-strong rounded-[32px] px-6 pt-6 pb-8 flex flex-col">
+    <div class="flex flex-col gap-1">
+      <a @click="mobileMenuOpen=false" href="#services" class="font-serif text-2xl serif-italic text-white py-3 border-b border-white/10">Services</a>
+      <a @click="mobileMenuOpen=false" href="#about" class="font-serif text-2xl serif-italic text-white py-3 border-b border-white/10">About</a>
+      <a @click="mobileMenuOpen=false" href="#visit" class="font-serif text-2xl serif-italic text-white py-3 border-b border-white/10">Visit</a>
+      <a @click="mobileMenuOpen=false" href="#policies" class="font-serif text-2xl serif-italic text-white py-3">Policies</a>
+    </div>
+    <a data-book @click="mobileMenuOpen=false" href="https://wa.me/27732437062?text=Hi%20DRS%20Hair%20Studio%2C%20I%27d%20like%20to%20schedule%20an%20appointment." target="_blank" rel="noopener noreferrer" class="mt-4 flex items-center justify-center gap-2 whitespace-nowrap text-center text-xs tracking-[0.2em] uppercase text-black bg-white px-8 py-3.5 rounded-full"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="shrink-0"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.43 9.43 0 0 1-4.8-1.32l-.35-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.45-5.02c0-5.2 4.24-9.44 9.45-9.44a9.4 9.4 0 0 1 6.68 2.77 9.38 9.38 0 0 1 2.76 6.68c0 5.21-4.24 9.44-9.44 9.440zm8.04-17.48A11.3 11.3 0 0 0 12.05.7C5.78.7.68 5.8.68 12.06c0 2 .52 3.96 1.52 5.68L.58 23.7l6.1-1.6a11.33 11.33 0 0 0 5.37 1.37h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.03-1.18-5.89-3.33-8.03z"/></svg>Book Appointment</a>
+  </div>
+</header>
+
+<!-- ============ FLOATING BOOK PILL (appears once the hero is scrolled past; see script.js) ============ -->
+<a id="book-pill" data-book href="https://wa.me/27732437062?text=Hi%20DRS%20Hair%20Studio%2C%20I%27d%20like%20to%20schedule%20an%20appointment." target="_blank" rel="noopener noreferrer"
+   class="book-pill md:hidden glow-btn inline-flex items-center justify-center gap-2 whitespace-nowrap text-xs tracking-[0.2em] uppercase text-black bg-white px-6 py-3 rounded-full shadow-[0_8px_30px_rgba(0,0,0,0.5)] hover:shadow-[0_0_30px_rgba(255,255,255,0.4)] focus-ring"
+   aria-hidden="true" tabindex="-1"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="shrink-0"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.43 9.43 0 0 1-4.8-1.32l-.35-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.45-5.02c0-5.2 4.24-9.44 9.45-9.44a9.4 9.4 0 0 1 6.68 2.77 9.38 9.38 0 0 1 2.76 6.68c0 5.21-4.24 9.44-9.44 9.44zm8.04-17.48A11.3 11.3 0 0 0 12.05.7C5.78.7.68 5.8.68 12.06c0 2 .52 3.96 1.52 5.68L.58 23.7l6.1-1.6a11.33 11.33 0 0 0 5.37 1.37h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.03-1.18-5.89-3.33-8.03z"/></svg>Book</a>
+
+<!-- ============ HERO ============ -->
+<section id="top" class="relative min-h-[100svh] flex flex-col justify-end hero:justify-center pt-60 pb-6 hero:pt-28 hero:pb-10 overflow-hidden">
+
+  <!-- layered photography + light (full colour; the gradients below only darken where text sits) -->
+  <!-- HERO VIDEO: no video file is in the project yet, so the photo is used.
+       To add one, save it as images/video/hero.mp4 and replace the <img> inside .hero-media with:
+       <video class="absolute inset-0 w-full h-full object-cover contrast-105 opacity-90"
+              autoplay muted playsinline loop preload="metadata"
+              poster="images/web/hero-salon-interior-lg.jpg">
+         <source src="images/video/hero.mp4" type="video/mp4">
+       </video>
+       (Keep "hidden hero:block" so phones keep the lighter photo below.) -->
+  <div class="hero-media hero-photo-mask hidden hero:block absolute inset-0 overflow-hidden pointer-events-none">
+    <img src="images/web/hero-salon-interior-lg.jpg"
+         srcset="images/web/hero-salon-interior-sm.jpg 800w, images/web/hero-salon-interior-lg.jpg 1920w"
+         sizes="100vw" fetchpriority="high"
+         alt="" class="absolute inset-0 w-full h-full object-cover contrast-105 opacity-90 drift" />
+  </div>
+  <div class="hero-photo-phone hero-photo-mask hero:hidden absolute inset-x-0 top-0 bottom-4 overflow-hidden pointer-events-none">
+    <img src="images/web/styling-station-sm.jpg"
+         srcset="images/web/styling-station-sm.jpg 600w, images/web/styling-station-lg.jpg 1000w"
+         sizes="100vw"
+         alt="" class="absolute inset-0 w-full h-full object-cover contrast-105 drift" />
+  </div>
+  <!-- light shade at the top (behind the nav), strong fade into black at the bottom (behind the text) -->
+  <div class="absolute inset-x-0 top-0 -bottom-1 bg-gradient-to-b from-black/45 via-black/10 to-black pointer-events-none"></div>
+  <div class="hero:hidden absolute inset-x-0 bottom-0 h-[65%] bg-gradient-to-t from-black via-black/75 to-transparent pointer-events-none"></div>
+  <!-- desktop: shade the left side behind the headline -->
+  <div class="hidden hero:block absolute inset-0 bg-gradient-to-r from-black/80 via-black/30 to-transparent pointer-events-none"></div>
+  <div class="absolute inset-x-0 bottom-0 h-3 bg-black pointer-events-none"></div>
+  <div class="hidden hero:block absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[500px] rounded-full bg-white/10 blur-[160px] pointer-events-none"></div>
+
+  <!-- static on phones so the "Now booking" card can sit at the top right of the section -->
+  <div class="hero:relative max-w-7xl mx-auto px-6 hero:px-10 w-full flex flex-col">
+
+    <!-- Giant wordmark (decorative; the real heading is the h1 below). Scrolls away via script.js.
+         Phones: sits at the very bottom of the hero. Desktop: on top, as before. -->
+    <div class="hero-wordmark-wrap relative z-[1] order-2 hero:order-1 mt-8 hero:mt-0" aria-hidden="true">
+      <span class="hero-lockup hero-intro fade-up">
+        <span class="hero-wordmark">DRS</span>
+        <!-- one span per letter so the line spreads to exactly the width of "DRS" -->
+        <span class="hero-sub"><span>H</span><span>A</span><span>I</span><span>R</span><span class="hero-sub-gap"></span><span>S</span><span>T</span><span>U</span><span>D</span><span>I</span><span>O</span></span>
+      </span>
+    </div>
+
+    <div class="order-1 hero:order-2 hero:mt-4 grid hero:grid-cols-12 gap-10 hero:gap-14 items-end">
+
+    <div class="relative z-[1] hero:col-span-7 hero-intro fade-up" style="animation-delay:.15s">
+      <!-- chip row -->
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="glass-soft inline-flex items-center gap-2.5 rounded-full px-3.5 sm:px-4 py-2 text-[11px] tracking-[0.15em] sm:tracking-[0.25em] uppercase text-zinc-200">
+          <span class="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_8px_#fff]"></span> Est. 2026 &middot; Tongaat
+        </span>
+        <a href="#visit" class="inline-flex items-center gap-1.5 rounded-full bg-white text-black px-3.5 sm:px-4 py-2 text-[11px] tracking-[0.15em] sm:tracking-[0.2em] uppercase hover:bg-zinc-200 transition-colors focus-ring">
+          Find us <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
+
+      <h1 class="mt-5 hero:mt-6 font-serif text-white leading-[1.05] text-4xl sm:text-5xl hero:text-6xl text-glow">
+        Precision Styling.<br />
+        <span class="serif-italic text-zinc-300">Flawless</span> Details.
+      </h1>
+
+      <!-- On phones and shorter laptop screens this paragraph is shown under the #statement sentence instead, to keep the hero to one screen
+      <p class="hidden hero:tall:block mt-6 max-w-md text-zinc-300 text-base leading-relaxed font-light">
+        DRS Hair Studio is a monochrome atelier for hair and nail artistry, where every cut, colour, and finish is considered, deliberate, and entirely your own.
+      </p> -->
+
+      <div class="mt-6 hero:mt-8 flex flex-row gap-3 sm:gap-4">
+        <a id="hero-book" data-book href="https://wa.me/27732437062?text=Hi%20DRS%20Hair%20Studio%2C%20I%27d%20like%20to%20schedule%20an%20appointment." target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-none glow-btn inline-flex items-center justify-center gap-2 whitespace-nowrap text-center text-xs tracking-[0.2em] uppercase text-black bg-white px-5 sm:px-8 py-4 rounded-full hover:shadow-[0_0_40px_rgba(255,255,255,0.45)] focus-ring"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="shrink-0"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.43 9.43 0 0 1-4.8-1.32l-.35-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.45-5.02c0-5.2 4.24-9.44 9.45-9.44a9.4 9.4 0 0 1 6.68 2.77 9.38 9.38 0 0 1 2.76 6.68c0 5.21-4.24 9.44-9.44 9.440zm8.04-17.48A11.3 11.3 0 0 0 12.05.7C5.78.7.68 5.8.68 12.06c0 2 .52 3.96 1.52 5.68L.58 23.7l6.1-1.6a11.33 11.33 0 0 0 5.37 1.37h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.03-1.18-5.89-3.33-8.03z"/></svg><span class="sm:hidden">Book now</span><span class="hidden sm:inline">Schedule Your Session</span></a>
+        <a href="#services" class="flex-1 sm:flex-none glow-btn glass-soft whitespace-nowrap text-center text-xs tracking-[0.2em] uppercase text-white px-5 sm:px-8 py-4 rounded-full hover:bg-white/10 hover:border-white/30 focus-ring"><span class="sm:hidden">View menu</span><span class="hidden sm:inline">View Full Menu</span></a>
+      </div>
+    </div>
+
+    <!-- Floating "Now booking" glass card with rotating circular text badge.
+         Phones/tablets: pinned top right of the hero, tilted, badge overlapping its corner (see styles.css). -->
+    <div class="hero-card absolute top-28 right-6 z-[2] hero:static hero:col-span-5 flex hero:justify-end hero-intro fade-up" style="animation-delay:.3s">
+      <a data-book href="https://wa.me/27732437062?text=Hi%20DRS%20Hair%20Studio%2C%20I%27d%20like%20to%20schedule%20an%20appointment." target="_blank" rel="noopener noreferrer"
+         class="now-booking relative glass rounded-[28px] px-[22px] py-4 hero:p-3 hero:pr-6 flex items-center gap-4 -rotate-3 hero:rotate-0 focus-ring hover:border-white/25 transition-colors"
+         aria-label="Now booking: hair, barber and nails. Book an appointment">
+        <span class="now-badge relative w-24 h-24 shrink-0 hidden hero:flex items-center justify-center">
+          <svg class="badge-spin absolute inset-0 w-full h-full" viewBox="0 0 100 100" aria-hidden="true">
+            <defs><path id="badge-circle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" /></defs>
+            <text font-size="12" font-family="Inter, sans-serif" letter-spacing="1.5" fill="#d4d4d8">
+              <textPath href="#badge-circle" textLength="236" lengthAdjust="spacing">BOOK YOUR CHAIR &#8226; DRS &#8226; </textPath>
+            </text>
+          </svg>
+          <img src="redrshairsaloncode/logoWithoutBackground.png" alt="" class="relative h-7 w-auto object-contain" />
+        </span>
+        <span class="block">
+          <span class="flex items-center gap-2 text-[11px] tracking-[0.25em] uppercase text-white"><span class="pulse-dot" aria-hidden="true"></span>Now booking</span>
+          <span class="mt-1.5 block font-serif serif-italic text-lg text-zinc-200">Hair &middot; Barber &middot; Nails</span>
+        </span>
+      </a>
+    </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATEMENT (scroll-linked word reveal; words brighten one by one, see script.js) ============ -->
+<section id="statement" class="relative py-24 lg:py-40 overflow-hidden">
+  <div class="hidden md:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] rounded-full bg-white/[0.04] blur-[150px] pointer-events-none"></div>
+  <div class="relative max-w-5xl mx-auto px-6 lg:px-10">
+    <span class="reveal glass-soft inline-block rounded-full px-4 py-2 text-[11px] tracking-[0.3em] uppercase text-zinc-200">The Studio</span>
+    <p data-scroll-reveal class="mt-8 font-serif text-white text-3xl sm:text-5xl lg:text-6xl leading-[1.15]">
+      Every cut, every colour, every set of nails, <span class="serif-italic text-zinc-300">crafted with precision</span> and finished with care, all under one roof in Tongaat.
+    </p>
+    <!-- the hero intro paragraph lives here on phones and shorter laptop screens
+    <p class="hero:tall:hidden mt-8 max-w-md text-zinc-400 text-sm leading-relaxed font-light">
+      DRS Hair Studio is a monochrome atelier for hair and nail artistry, where every cut, colour, and finish is considered, deliberate, and entirely your own.
+    </p> -->
+  </div>
+</section>
+
+<!-- ============ FEATURED SERVICES (carousel, see script.js) ============ -->
+<section id="featured" class="relative py-16 lg:py-28 overflow-hidden" aria-labelledby="featured-title">
+  <div class="relative max-w-7xl mx-auto px-6 lg:px-10">
+
+    <div class="reveal text-center mb-8 lg:mb-2">
+      <span class="glass-soft inline-block rounded-full px-4 py-2 text-[11px] tracking-[0.3em] uppercase text-zinc-200">Featured</span>
+      <!-- visually hidden: the giant outlined SERVICES word below is the visible heading; this keeps the section labelled for screen readers -->
+      <h2 id="featured-title" class="sr-only">
+        Signature <span class="serif-italic text-zinc-300">services.</span>
+      </h2>
+    </div>
+
+    <div data-fs class="fs relative rounded-[2rem] focus-ring" role="region" aria-roledescription="carousel" aria-label="Featured services. Use the left and right arrow keys to browse." tabindex="0">
+
+      <!-- Giant outlined word behind the featured item -->
+      <div class="fs-bigword-wrap" aria-hidden="true"><span class="fs-bigword">SERVICES</span></div>
+
+      <ul class="fs-track">
+        <li class="fs-item" data-pos="active" style="--pos:0" data-name="Balayage" role="group" aria-roledescription="slide" aria-label="1 of 5: Balayage">
+          <div class="fs-media">
+            <img src="images/web/wash-basins-sm.jpg"
+                 srcset="images/web/wash-basins-sm.jpg 600w, images/web/wash-basins-lg.jpg 1000w"
+                 sizes="(min-width: 1024px) 360px, 70vw" loading="lazy" draggable="false"
+                 alt="Two black wash basins and chairs at DRS Hair Studio" />
+          </div>
+          <div class="fs-caption">
+            <p class="text-[11px] tracking-[0.3em] uppercase text-zinc-400">Hair</p>
+            <h3 class="mt-2 font-serif text-3xl text-white">Balayage</h3>
+            <p class="mt-2 text-sm text-zinc-400 font-light leading-relaxed">Soft, hand-painted colour that grows out naturally.</p>
+            <a data-book data-service="Balayage" href="https://wa.me/27732437062?text=Hi%20DRS%20Hair%20Studio%2C%20I%27d%20like%20to%20book%3A%20Balayage." target="_blank" rel="noopener noreferrer" class="fs-book glass-soft inline-block mt-5 text-[11px] tracking-[0.25em] uppercase text-white px-6 py-3 rounded-full hover:bg-white/10 focus-ring">Book this</a>
+          </div>
+        </li>
+        <li class="fs-item" data-pos="side" style="--pos:1" data-name="Skin Fade" role="group" aria-roledescription="slide" aria-label="2 of 5: Skin Fade" aria-hidden="true">
+          <div class="fs-media">
+            <img src="images/web/styling-station-sm.jpg"
+                 srcset="images/web/styling-station-sm.jpg 600w, images/web/styling-station-lg.jpg 1000w"
+                 sizes="(min-width: 1024px) 360px, 70vw" loading="lazy" draggable="false"
+                 alt="Styling station at DRS Hair Studio with lit product shelves and mirror" />
+          </div>
+          <div class="fs-caption">
+            <p class="text-[11px] tracking-[0.3em] uppercase text-zinc-400">Barber</p>
+            <h3 class="mt-2 font-serif text-3xl text-white">Skin Fade</h3>
+            <p class="mt-2 text-sm text-zinc-400 font-light leading-relaxed">A sharp, close finish.</p>
+            <a data-book data-service="Skin / Razor Fade" href="https://wa.me/27732437062?text=Hi%20DRS%20Hair%20Studio%2C%20I%27d%20like%20to%20book%3A%20Skin%20Fade." target="_blank" rel="noopener noreferrer" tabindex="-1" class="fs-book glass-soft inline-block mt-5 text-[11px] tracking-[0.25em] uppercase text-white px-6 py-3 rounded-full hover:bg-white/10 focus-ring">Book this</a>
+          </div>
+        </li>
+        <li class="fs-item" data-pos="far" style="--pos:2" data-name="Gel Hands" role="group" aria-roledescription="slide" aria-label="3 of 5: Gel Hands" aria-hidden="true">
+          <div class="fs-media">
+            <img src="images/web/pedicure-chair-sm.jpg"
+                 srcset="images/web/pedicure-chair-sm.jpg 600w, images/web/pedicure-chair-lg.jpg 1000w"
+                 sizes="(min-width: 1024px) 360px, 70vw" loading="lazy" draggable="false"
+                 alt="Manicure table and nail polish shelf in the DRS nail lounge" />
+          </div>
+          <div class="fs-caption">
+            <p class="text-[11px] tracking-[0.3em] uppercase text-zinc-400">Nails</p>
+            <h3 class="mt-2 font-serif text-3xl text-white">Gel Hands</h3>
+            <p class="mt-2 text-sm text-zinc-400 font-light leading-relaxed">Long-lasting gel colour with a high-gloss finish.</p>
+            <a data-book data-service="Gel Hands" href="https://wa.me/27732437062?text=Hi%20DRS%20Hair%20Studio%2C%20I%27d%20like%20to%20book%3A%20Gel%20Hands." target="_blank" rel="noopener noreferrer" tabindex="-1" class="fs-book glass-soft inline-block mt-5 text-[11px] tracking-[0.25em] uppercase text-white px-6 py-3 rounded-full hover:bg-white/10 focus-ring">Book this</a>
+          </div>
+        </li>
+        <li class="fs-item" data-pos="far" style="--pos:-2" data-name="Spa Pedicure" role="group" aria-roledescription="slide" aria-label="4 of 5: Spa Pedicure" aria-hidden="true">
+          <div class="fs-media">
+            <img src="images/web/manicure-table-sm.jpg"
+                 srcset="images/web/manicure-table-sm.jpg 600w, images/web/manicure-table-lg.jpg 1000w"
+                 sizes="(min-width: 1024px) 360px, 70vw" loading="lazy" draggable="false"
+                 alt="Pedicure chair and foot basin beneath the green feature wall" />
+          </div>
+          <div class="fs-caption">
+            <p class="text-[11px] tracking-[0.3em] uppercase text-zinc-400">Nails</p>
+            <h3 class="mt-2 font-serif text-3xl text-white">Spa Pedicure</h3>
+            <p class="mt-2 text-sm text-zinc-400 font-light leading-relaxed">Classic foot care to leave feet smooth and fresh.</p>
+            <a data-book data-service="Spa Pedicure" href="https://wa.me/27732437062?text=Hi%20DRS%20Hair%20Studio%2C%20I%27d%20like%20to%20book%3A%20Spa%20Pedicure." target="_blank" rel="noopener noreferrer" tabindex="-1" class="fs-book glass-soft inline-block mt-5 text-[11px] tracking-[0.25em] uppercase text-white px-6 py-3 rounded-full hover:bg-white/10 focus-ring">Book this</a>
+          </div>
+        </li>
+        <li class="fs-item" data-pos="side" style="--pos:-1" data-name="Cut &amp; Blow-Wave" role="group" aria-roledescription="slide" aria-label="5 of 5: Cut &amp; Blow-Wave" aria-hidden="true">
+          <div class="fs-media">
+            <img src="images/web/wash-and-styling-area-sm.jpg"
+                 srcset="images/web/wash-and-styling-area-sm.jpg 800w, images/web/wash-and-styling-area-lg.jpg 1920w"
+                 sizes="(min-width: 1024px) 360px, 70vw" loading="lazy" draggable="false"
+                 alt="Wash basins and styling stations at DRS Hair Studio" />
+          </div>
+          <div class="fs-caption">
+            <p class="text-[11px] tracking-[0.3em] uppercase text-zinc-400">Hair</p>
+            <h3 class="mt-2 font-serif text-3xl text-white">Cut &amp; Blow-Wave</h3>
+            <p class="mt-2 text-sm text-zinc-400 font-light leading-relaxed">Shaped to your length and thickness, finished with a polished blow-wave.</p>
+            <a data-book data-service="Cut &amp; Blow-Wave" href="https://wa.me/27732437062?text=Hi%20DRS%20Hair%20Studio%2C%20I%27d%20like%20to%20book%3A%20Cut%20%26%20Blow-Wave." target="_blank" rel="noopener noreferrer" tabindex="-1" class="fs-book glass-soft inline-block mt-5 text-[11px] tracking-[0.25em] uppercase text-white px-6 py-3 rounded-full hover:bg-white/10 focus-ring">Book this</a>
+          </div>
+        </li>
+      </ul>
+
+      <!-- Arrows sit either side of the centre photo (positioned in styles.css) -->
+        <button type="button" data-fs-prev aria-label="Previous service" class="fs-arrow fs-arrow-prev w-12 h-12 rounded-full glass-soft flex items-center justify-center hover:bg-white/10 hover:border-white/30 transition-colors focus-ring">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+        <button type="button" data-fs-next aria-label="Next service" class="fs-arrow fs-arrow-next w-12 h-12 rounded-full glass-soft flex items-center justify-center hover:bg-white/10 hover:border-white/30 transition-colors focus-ring">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      <!-- Counter -->
+      <div class="relative z-[2] mt-10 flex items-center justify-center">
+        <p class="font-serif text-lg text-white tabular-nums tracking-[0.2em] min-w-[7.5rem] text-center" aria-hidden="true">
+          <span data-fs-current>01</span> <span class="text-zinc-500">&mdash;</span> <span data-fs-total>05</span>
+        </p>
+      </div>
+      <p class="sr-only" aria-live="polite" data-fs-status></p>
+    </div>
+
+    <p class="reveal mt-10 text-center text-sm text-zinc-400 font-light max-w-md mx-auto">Pricing depends on your hair and the finish you want. Message or call us for a quote.</p>
+  </div>
+</section>
+
+<!-- ============ ABOUT / ETHOS ============ -->
+<!-- lg:overflow-clip (not hidden) so the text column below can stay pinned while the photos scroll -->
+<section id="about" class="relative py-12 lg:py-28 overflow-hidden lg:overflow-clip">
+  <img src="images/web/nail-pedicure-lounge-sm.jpg"
+       srcset="images/web/nail-pedicure-lounge-sm.jpg 800w, images/web/nail-pedicure-lounge-lg.jpg 1920w"
+       sizes="100vw" loading="lazy"
+       alt="" class="lg:hidden absolute inset-0 w-full h-full object-cover grayscale contrast-125 opacity-20 pointer-events-none fade-edges drift" />
+  <div class="lg:hidden absolute inset-0 bg-gradient-to-b from-black via-black/40 to-black pointer-events-none"></div>
+  <div class="absolute top-1/3 left-1/2 -translate-x-1/2 w-[700px] h-[400px] rounded-full bg-white/[0.05] blur-[150px] pointer-events-none"></div>
+
+  <div class="relative max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid lg:grid-cols-2 gap-14 items-start">
+
+      <div class="reveal hidden lg:block relative pr-8 pb-56">
+        <div class="ethos-photo relative rounded-[2.5rem] overflow-hidden border border-white/10" style="aspect-ratio:4/5;">
+          <img src="images/web/nail-pedicure-lounge-lg.jpg"
+               srcset="images/web/nail-pedicure-lounge-sm.jpg 800w, images/web/nail-pedicure-lounge-lg.jpg 1920w"
+               sizes="(min-width: 1024px) 50vw, 100vw" loading="lazy"
+               alt="Nail and pedicure lounge at DRS Hair Studio with a living green wall"
+               class="absolute inset-0 w-full h-full object-cover saturate-[.85] contrast-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+        </div>
+
+        <!-- Portrait card (moved here from the hero) -->
+        <div class="ethos-portrait absolute bottom-0 right-0 w-[46%] rounded-[2rem] overflow-hidden border border-white/10 shadow-[0_0_80px_10px_rgba(255,255,255,0.05),0_30px_60px_rgba(0,0,0,0.6)]" style="aspect-ratio:3/4;">
+          <img src="images/web/styling-station-lg.jpg"
+               srcset="images/web/styling-station-sm.jpg 600w, images/web/styling-station-lg.jpg 1000w"
+               sizes="(min-width: 1024px) 280px, 100vw" loading="lazy"
+               alt="Styling station at DRS Hair Studio with lit product shelves and mirror"
+               class="absolute inset-0 w-full h-full object-cover saturate-[.85] contrast-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
+        </div>
+
+        <!-- Quote: plain white text in the space under the big photo, left of the portrait -->
+        <figure class="ethos-quote absolute bottom-0 left-0 w-[48%] pr-6">
+          <span class="block w-10 h-px bg-white/40 mb-5" aria-hidden="true"></span>
+          <blockquote class="font-serif serif-italic text-2xl xl:text-[1.7rem] text-white leading-snug">&ldquo;Precision is the beginning of elegance.&rdquo;</blockquote>
+          <figcaption class="mt-4 text-[11px] tracking-[0.25em] uppercase text-zinc-400">Studio Director, DRS</figcaption>
+        </figure>
+      </div>
+
+      <!-- Laptops: pinned while the photos on the left scroll past (top offset set by script.js, styles.css .ethos-pin) -->
+      <div class="ethos-pin reveal">
+        <span class="glass-soft inline-block rounded-full px-4 py-2 text-[11px] tracking-[0.3em] uppercase text-zinc-200">Studio Ethos</span>
+        <!-- each line rises from behind a hidden edge (script.js "Studio Ethos") -->
+        <h2 class="mt-6 font-serif text-white text-4xl leading-tight mb-10">
+          <span class="ethos-line"><span>Craft over trend.</span></span>
+          <span class="ethos-line"><span class="serif-italic text-zinc-300">Always considered.</span></span>
+        </h2>
+
+        <!-- Mobile-only colour photo -->
+        <div class="ethos-photo lg:hidden relative rounded-[2rem] overflow-hidden border border-white/10 mb-10" style="aspect-ratio:4/3;">
+          <img src="images/web/nail-pedicure-lounge-sm.jpg"
+               srcset="images/web/nail-pedicure-lounge-sm.jpg 800w, images/web/nail-pedicure-lounge-lg.jpg 1920w"
+               sizes="100vw" loading="lazy"
+               alt="Nail and pedicure lounge at DRS Hair Studio with a living green wall"
+               class="absolute inset-0 w-full h-full object-cover saturate-[.85] contrast-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="ethos-card glass rounded-[28px] p-6">
+            <h3 class="text-white text-sm tracking-wide mb-2">Artisanal Craftsmanship</h3>
+            <p class="text-zinc-400 text-sm font-light leading-relaxed">Every stylist trains for years before touching a client chair unsupervised. Technique is never rushed.</p>
+          </div>
+          <div class="ethos-card glass rounded-[28px] p-6">
+            <h3 class="text-white text-sm tracking-wide mb-2">Custom Consultations</h3>
+            <p class="text-zinc-400 text-sm font-light leading-relaxed">No service begins without a seated conversation about texture, lifestyle, and long-term hair health.</p>
+          </div>
+          <div class="ethos-card glass rounded-[28px] p-6">
+            <h3 class="text-white text-sm tracking-wide mb-2">Luxury Amenities</h3>
+            <p class="text-zinc-400 text-sm font-light leading-relaxed">Private stations, warm towel service, and single-use tool sets for every appointment, without exception.</p>
+          </div>
+          <div class="ethos-card glass rounded-[28px] p-6">
+            <h3 class="text-white text-sm tracking-wide mb-2">Monochrome Discipline</h3>
+            <p class="text-zinc-400 text-sm font-light leading-relaxed">A calm, distraction-free space designed so the focus stays on you and the work in progress.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICE MENU ============ -->
+<section id="services" class="relative pt-12 pb-12 lg:py-28 overflow-hidden">
+  <div class="absolute top-20 -left-40 w-[520px] h-[520px] rounded-full bg-white/[0.06] blur-[140px] pointer-events-none"></div>
+  <div class="absolute bottom-0 -right-40 w-[520px] h-[520px] rounded-full bg-white/[0.05] blur-[140px] pointer-events-none"></div>
+
+  <div class="relative max-w-7xl mx-auto px-6 lg:px-10">
+
+    <div class="reveal max-w-2xl mb-14">
+      <span class="glass-soft inline-block rounded-full px-4 py-2 text-[11px] tracking-[0.3em] uppercase text-zinc-200">The Menu</span>
+      <h2 class="mt-6 font-serif text-white text-4xl sm:text-5xl leading-tight">
+        Four departments,<br /><span class="serif-italic text-zinc-300">one standard</span> of craft.
+      </h2>
+    </div>
+
+    <div x-data="{ activeTab: 'hair', hairTab: 'ladies' }" class="reveal">
+
+      <!-- Pill tabs -->
+      <div x-data="{ sx: null }"
+           @pointerdown="sx = $event.clientX"
+           @pointerup="if (sx !== null && Math.abs($event.clientX - sx) > 30) activeTab = ($event.clientX > sx) ? 'nails' : 'hair'; sx = null"
+           @pointercancel="sx = null"
+           class="glass-soft rounded-full p-1.5 relative inline-grid grid-cols-2 mb-8 select-none touch-pan-y cursor-grab active:cursor-grabbing">
+        <span aria-hidden="true"
+              class="absolute top-1.5 bottom-1.5 left-1.5 w-[calc(50%-0.375rem)] rounded-full bg-white shadow-[0_0_28px_rgba(255,255,255,0.25)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              :class="activeTab === 'nails' ? 'translate-x-full' : 'translate-x-0'"></span>
+        <button @click="activeTab = 'hair'"
+                class="relative z-10 px-7 py-3 rounded-full text-xs tracking-[0.18em] uppercase whitespace-nowrap transition-colors duration-300 focus-ring"
+                :class="activeTab === 'hair' ? 'text-black font-medium' : 'text-zinc-300 hover:text-white'">Hair Services</button>
+        <button @click="activeTab = 'nails'"
+                class="relative z-10 px-7 py-3 rounded-full text-xs tracking-[0.18em] uppercase whitespace-nowrap transition-colors duration-300 focus-ring"
+                :class="activeTab === 'nails' ? 'text-black font-medium' : 'text-zinc-300 hover:text-white'">Nail Care</button>
+      </div>
+
+      <!-- HAIR -->
+      <div x-show="activeTab === 'hair'"
+           x-transition:enter="transition ease-out duration-500"
+           x-transition:enter-start="opacity-0 translate-y-3"
+           x-transition:enter-end="opacity-100 translate-y-0"
+           class="space-y-6">
+
+        <!-- Ladies / Gents sub-tabs -->
+        <div class="flex items-center gap-3 pl-4 sm:pl-6">
+          <span class="w-5 h-px bg-white/25 shrink-0" aria-hidden="true"></span>
+          <div x-data="{ sx: null }"
+               @pointerdown="sx = $event.clientX"
+               @pointerup="if (sx !== null && Math.abs($event.clientX - sx) > 30) hairTab = ($event.clientX > sx) ? 'gents' : 'ladies'; sx = null"
+               @pointercancel="sx = null"
+               class="glass-soft rounded-full p-1 relative inline-grid grid-cols-2 select-none touch-pan-y cursor-grab active:cursor-grabbing">
+            <span aria-hidden="true"
+                  class="absolute top-1 bottom-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-white/90 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  :class="hairTab === 'gents' ? 'translate-x-full' : 'translate-x-0'"></span>
+            <button @click="hairTab = 'ladies'"
+                    class="relative z-10 px-5 py-2 rounded-full text-[11px] tracking-[0.18em] uppercase transition-colors duration-300 focus-ring"
+                    :class="hairTab === 'ladies' ? 'text-black font-medium' : 'text-zinc-400 hover:text-white'">Ladies</button>
+            <button @click="hairTab = 'gents'"
+                    class="relative z-10 px-5 py-2 rounded-full text-[11px] tracking-[0.18em] uppercase transition-colors duration-300 focus-ring"
+                    :class="hairTab === 'gents' ? 'text-black font-medium' : 'text-zinc-400 hover:text-white'">Gents</button>
+          </div>
+        </div>
+
+        <div x-show="hairTab === 'ladies'"
+             x-transition:enter="transition ease-out duration-300"
+             x-transition:enter-start="opacity-0 translate-y-2"
+             x-transition:enter-end="opacity-100 translate-y-0"
+             class="glass rounded-[36px] p-6 sm:p-8">
+          <div class="flex items-center gap-4 mb-6">
+            <div class="w-12 h-12 rounded-full glass-soft flex items-center justify-center shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle>
+                <line x1="20" y1="4" x2="8.12" y2="15.88"></line><line x1="14.47" y1="14.48" x2="20" y2="20"></line><line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl text-white">Ladies' Hair &amp; Colour</h3>
+          </div>
+          <ul class="grid md:grid-cols-2 gap-1 md:gap-x-4">
+            <li class="service-row rounded-2xl px-4 py-4">
+              <p class="text-white text-sm font-medium">Cut &amp; Blow-Wave</p>
+              <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">Shaped to your length and thickness, finished with a polished blow-wave.</p>
+            </li>
+            <li class="service-row rounded-2xl px-4 py-4">
+              <p class="text-white text-sm font-medium">Movement Blow-Wave &amp; Ringlets</p>
+              <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">Volume, movement and defined curl for a finished look.</p>
+            </li>
+            <li class="service-row rounded-2xl px-4 py-4">
+              <p class="text-white text-sm font-medium">Upstyles</p>
+              <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">Occasion styling, from soft and simple to elaborate.</p>
+            </li>
+            <li class="service-row rounded-2xl px-4 py-4">
+              <p class="text-white text-sm font-medium">Colour, Roots &amp; Toning</p>
+              <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">Root touch-ups and full colour, with a wash and blow to finish.</p>
+            </li>
+            <li class="service-row rounded-2xl px-4 py-4">
+              <p class="text-white text-sm font-medium">Highlights, Balayage &amp; Ombré</p>
+              <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">Foils, cap, half-head and full-head highlights, plus balayage and ombré.</p>
+            </li>
+            <li class="service-row rounded-2xl px-4 py-4">
+              <p class="text-white text-sm font-medium">Basin &amp; Intensive Treatments</p>
+              <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">Restorative care for hair that needs a reset.</p>
+            </li>
+          </ul>
+        </div>
+
+        <div x-cloak x-show="hairTab === 'gents'"
+             x-transition:enter="transition ease-out duration-300"
+             x-transition:enter-start="opacity-0 translate-y-2"
+             x-transition:enter-end="opacity-100 translate-y-0"
+             class="glass rounded-[36px] p-6 sm:p-8">
+          <div class="flex items-center gap-4 mb-6">
+            <div class="w-12 h-12 rounded-full glass-soft flex items-center justify-center shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9.06 11.9l8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"></path>
+                <path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"></path>
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl text-white">Gents &amp; Barber Studio</h3>
+          </div>
+          <ul class="grid md:grid-cols-2 gap-1 md:gap-x-4">
+            <li class="service-row rounded-2xl px-4 py-4">
+              <p class="text-white text-sm font-medium">Fades</p>
+              <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">Low, mid, high or taper, cut clean.</p>
+            </li>
+            <li class="service-row rounded-2xl px-4 py-4">
+              <p class="text-white text-sm font-medium">Skin / Razor Fade</p>
+              <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">A sharp, close finish.</p>
+            </li>
+            <li class="service-row rounded-2xl px-4 py-4">
+              <p class="text-white text-sm font-medium">Scissor Cut</p>
+              <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">Shaped with scissors for a natural, tailored look.</p>
+            </li>
+            <li class="service-row rounded-2xl px-4 py-4">
+              <p class="text-white text-sm font-medium">Beard Trim &amp; Shaping</p>
+              <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">Trim, shape and lineup to frame the face.</p>
+            </li>
+            <li class="service-row rounded-2xl px-4 py-4">
+              <p class="text-white text-sm font-medium">Haircut with Design</p>
+              <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">Custom patterns and advanced hair designs.</p>
+            </li>
+            <li class="service-row rounded-2xl px-4 py-4">
+              <p class="text-white text-sm font-medium">Scalp Treatment</p>
+              <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">Cleansing and detox care, on its own or with a haircut.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- NAILS -->
+      <div x-cloak x-show="activeTab === 'nails'"
+           x-transition:enter="transition ease-out duration-500"
+           x-transition:enter-start="opacity-0 translate-y-3"
+           x-transition:enter-end="opacity-100 translate-y-0"
+           class="grid lg:grid-cols-2 gap-6">
+
+        <div class="glass rounded-[36px] p-6 sm:p-8">
+          <div class="flex items-center gap-4 mb-6">
+            <div class="w-12 h-12 rounded-full glass-soft flex items-center justify-center shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11"></path><path d="M11 10.5V3.5a1.5 1.5 0 0 1 3 0v7"></path><path d="M14 10.5V4.5a1.5 1.5 0 0 1 3 0V13"></path>
+                <path d="M17 11.5a1.5 1.5 0 0 1 3 0V16c0 3.5-2.5 6-6 6h-1c-3 0-4.5-1-6-3l-2.5-4.5c-.5-1 .2-2 1.2-2 .6 0 1.1.3 1.4.8L8 18"></path>
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl text-white">Manicures</h3>
+          </div>
+          <ul class="space-y-1">
+            <li class="service-row rounded-2xl px-4 py-4">
+              <p class="text-white text-sm font-medium">Manicure</p>
+              <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">Classic hand care for tidy, healthy nails.</p>
+            </li>
+            <li class="service-row rounded-2xl px-4 py-4">
+              <p class="text-white text-sm font-medium">Gel Hands</p>
+              <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">Long-lasting gel colour with a high-gloss finish.</p>
+            </li>
+            <li class="service-row rounded-2xl px-4 py-4">
+              <p class="text-white text-sm font-medium">Acrylic Overlay</p>
+              <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">Added strength and shape, for hands or toes.</p>
+            </li>
+            <li class="service-row rounded-2xl px-4 py-4">
+              <p class="text-white text-sm font-medium">Gelish Dip Overlay</p>
+              <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">A durable dip-powder overlay built for wear.</p>
+            </li>
+            <li class="service-row rounded-2xl px-4 py-4">
+              <p class="text-white text-sm font-medium">Nail Art</p>
+              <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">From a single accent to detailed designs.</p>
+            </li>
+            <li class="service-row rounded-2xl px-4 py-4">
+              <p class="text-white text-sm font-medium">Soak-Off</p>
+              <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">Gentle removal of gel and overlays.</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="glass rounded-[36px] p-6 sm:p-8">
+          <div class="flex items-center gap-4 mb-6">
+            <div class="w-12 h-12 rounded-full glass-soft flex items-center justify-center shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 15c0-3.5 2-5 3-8 .6-1.8 2.4-3 4-2s1 3-.5 4.5c-1 1-1.5 2-1.5 3.5"></path>
+                <path d="M4 15h13a3 3 0 0 1 3 3v0a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2z"></path>
+                <line x1="8" y1="8.5" x2="9.2" y2="9.4"></line>
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl text-white">Pedicures</h3>
+          </div>
+          <ul class="space-y-1">
+            <li class="service-row rounded-2xl px-4 py-4">
+              <p class="text-white text-sm font-medium">Pedicure</p>
+              <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">Classic foot care to leave feet smooth and fresh.</p>
+            </li>
+            <li class="service-row rounded-2xl px-4 py-4">
+              <p class="text-white text-sm font-medium">Gel Feet</p>
+              <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">Chip-resistant gel colour for feet.</p>
+            </li>
+            <li class="service-row rounded-2xl px-4 py-4">
+              <p class="text-white text-sm font-medium">Pedicure &amp; Gel</p>
+              <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">Full foot care finished in gel.</p>
+            </li>
+            <li class="service-row rounded-2xl px-4 py-4">
+              <p class="text-white text-sm font-medium">Foot Peel Treatment</p>
+              <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">Softens and renews rough, tired skin.</p>
+            </li>
+            <li class="service-row rounded-2xl px-4 py-4">
+              <p class="text-white text-sm font-medium">Manicure &amp; Pedicure</p>
+              <p class="text-zinc-400 text-xs mt-1 font-light leading-relaxed">Hands and feet taken care of in a single visit.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Pricing note -->
+      <div class="glass-soft rounded-[28px] mt-8 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-6 sm:justify-between">
+        <p class="text-zinc-300 text-sm font-light leading-relaxed max-w-2xl">A selection of our most requested services. Pricing depends on length, thickness and the finish you want, so call or message us for a quote and a consultation.</p>
+        <a href="#book" class="glow-btn inline-flex items-center justify-center whitespace-nowrap text-center text-xs tracking-[0.2em] uppercase text-black bg-white px-8 py-4 rounded-full hover:shadow-[0_0_40px_rgba(255,255,255,0.45)] focus-ring shrink-0">Get in touch</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISIT (appointment card) ============ -->
+<section id="visit" class="relative py-16 lg:py-28 overflow-hidden">
+  <div class="absolute inset-0 overflow-hidden grayscale contrast-125 opacity-25 pointer-events-none">
+    <img src="images/web/hero-salon-interior-sm.jpg"
+         srcset="images/web/hero-salon-interior-sm.jpg 800w, images/web/hero-salon-interior-lg.jpg 1920w"
+         sizes="100vw" loading="lazy" alt="" class="absolute inset-0 w-full h-full object-cover" />
+  </div>
+  <div class="absolute inset-0 bg-gradient-to-b from-black via-black/60 to-black pointer-events-none"></div>
+
+  <div class="relative max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+    <div class="reveal lg:col-span-5">
+      <span class="glass-soft inline-block rounded-full px-4 py-2 text-[11px] tracking-[0.3em] uppercase text-zinc-200">Visit</span>
+      <h2 class="mt-6 font-serif text-white text-4xl sm:text-5xl leading-tight">
+        Find us in <span class="serif-italic text-zinc-300">Tongaat.</span>
+      </h2>
+      <p class="mt-6 max-w-md text-zinc-300 font-light leading-relaxed">Book ahead on WhatsApp, then come and see us at the studio.</p>
+    </div>
+
+    <div class="reveal lg:col-span-7">
+      <div class="visit-card glass-strong rounded-[2rem] overflow-hidden">
+        <div class="flex items-center justify-between gap-4 px-6 sm:px-8 py-4 border-b border-white/10">
+          <p class="text-[11px] tracking-[0.3em] uppercase text-zinc-400">Appointment card</p>
+          <img src="redrshairsaloncode/logoWithoutBackground.png" alt="" class="h-8 w-auto object-contain" />
+        </div>
+
+        <div class="px-6 sm:px-8 py-7">
+          <h3 class="font-serif text-3xl text-white">DRS Hair Studio</h3>
+          <dl class="mt-6 grid sm:grid-cols-2 gap-x-8 gap-y-6 text-sm">
+            <div>
+              <dt class="text-[11px] tracking-[0.25em] uppercase text-zinc-400 mb-2">Address</dt>
+              <dd class="text-zinc-200 font-light leading-relaxed">2A Church St<br />Tongaat, 4399<br />South Africa</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] tracking-[0.25em] uppercase text-zinc-400 mb-2">Hours</dt>
+              <dd class="text-zinc-200 font-light">
+                <span class="flex justify-between gap-6"><span>Mon &ndash; Fri</span><span>08:00 &ndash; 17:00</span></span>
+                <span class="flex justify-between gap-6 mt-1"><span>Saturday</span><span>08:00 &ndash; 15:00</span></span>
+                <span class="flex justify-between gap-6 mt-1"><span>Sunday</span><span>Closed</span></span>
+              </dd>
+            </div>
+            <div>
+              <dt class="text-[11px] tracking-[0.25em] uppercase text-zinc-400 mb-2">Phone</dt>
+              <dd><a href="tel:+27732437062" class="text-zinc-200 font-light hover:text-white transition-colors focus-ring rounded-sm">+27 73 243 7062</a></dd>
+            </div>
+            <div>
+              <dt class="text-[11px] tracking-[0.25em] uppercase text-zinc-400 mb-2">WhatsApp</dt>
+              <dd><a href="https://wa.me/27732437062" target="_blank" rel="noopener noreferrer" class="text-zinc-200 font-light hover:text-white transition-colors focus-ring rounded-sm">+27 73 243 7062</a></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="visit-perf" aria-hidden="true"></div>
+
+        <div class="px-6 sm:px-8 py-6 flex flex-col sm:flex-row sm:flex-wrap gap-3">
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=2A+Church+St%2C+Tongaat%2C+4399%2C+South+Africa" target="_blank" rel="noopener noreferrer"
+             class="sm:grow glow-btn inline-flex items-center justify-center gap-2 whitespace-nowrap text-xs tracking-[0.2em] uppercase text-black bg-white px-7 py-4 rounded-full hover:shadow-[0_0_30px_rgba(255,255,255,0.4)] focus-ring">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            Get directions
+          </a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=2A+Church+St%2C+Tongaat%2C+4399%2C+South+Africa" target="_blank" rel="noopener noreferrer"
+             class="sm:grow glow-btn glass-soft inline-flex items-center justify-center whitespace-nowrap text-xs tracking-[0.2em] uppercase text-white px-7 py-4 rounded-full hover:bg-white/10 hover:border-white/30 focus-ring">
+            View on Google Maps
+          </a>
+          <a data-book href="https://wa.me/27732437062?text=Hi%20DRS%20Hair%20Studio%2C%20I%27d%20like%20to%20schedule%20an%20appointment." target="_blank" rel="noopener noreferrer"
+             class="sm:grow glow-btn glass-soft inline-flex items-center justify-center whitespace-nowrap text-xs tracking-[0.2em] uppercase text-white px-7 py-4 rounded-full hover:bg-white/10 hover:border-white/30 focus-ring">
+            Book
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS (hidden until SHOW_REVIEWS = true at the top of script.js) ============
+     To go live:
+       1. Replace each [REAL REVIEW HERE] and [CUSTOMER NAME] with a real Google review
+          (copy the words exactly, and only with the client's OK to show their name).
+       2. Replace [GOOGLE REVIEW LINK] with your Google "Ask for reviews" link
+          (Google Business Profile > Read reviews > Get more reviews).
+       3. Set SHOW_REVIEWS = true in script.js. -->
+<section id="reviews" hidden class="relative py-20 lg:py-32 overflow-hidden" aria-labelledby="reviews-title">
+  <div class="absolute inset-0 overflow-hidden grayscale contrast-125 opacity-20 pointer-events-none">
+    <img src="images/web/wash-and-styling-area-sm.jpg"
+         srcset="images/web/wash-and-styling-area-sm.jpg 800w, images/web/wash-and-styling-area-lg.jpg 1920w"
+         sizes="100vw" loading="lazy" alt="" class="absolute inset-0 w-full h-full object-cover" />
+  </div>
+  <div class="absolute inset-0 bg-gradient-to-b from-black via-black/50 to-black pointer-events-none"></div>
+
+  <div class="relative max-w-7xl mx-auto px-6 lg:px-10">
+    <h2 id="reviews-title" class="sr-only">Client reviews</h2>
+    <div class="reviews-word" aria-hidden="true">REVIEWS</div>
+
+    <div class="relative z-[1] grid md:grid-cols-3 gap-8 md:gap-6 lg:gap-10 py-6 md:py-16">
+      <figure class="review-card glass rounded-[2rem] p-7 sm:p-8" style="--tilt:-4deg; --delay:0s">
+        <blockquote class="font-serif text-xl text-white leading-snug">&ldquo;[REAL REVIEW HERE]&rdquo;</blockquote>
+        <figcaption class="mt-6 text-[11px] tracking-[0.25em] uppercase text-zinc-400">[CUSTOMER NAME] &middot; Google review</figcaption>
+      </figure>
+      <figure class="review-card glass rounded-[2rem] p-7 sm:p-8" style="--tilt:3deg; --delay:-2s">
+        <blockquote class="font-serif text-xl text-white leading-snug">&ldquo;[REAL REVIEW HERE]&rdquo;</blockquote>
+        <figcaption class="mt-6 text-[11px] tracking-[0.25em] uppercase text-zinc-400">[CUSTOMER NAME] &middot; Google review</figcaption>
+      </figure>
+      <figure class="review-card glass rounded-[2rem] p-7 sm:p-8" style="--tilt:-2deg; --delay:-4s">
+        <blockquote class="font-serif text-xl text-white leading-snug">&ldquo;[REAL REVIEW HERE]&rdquo;</blockquote>
+        <figcaption class="mt-6 text-[11px] tracking-[0.25em] uppercase text-zinc-400">[CUSTOMER NAME] &middot; Google review</figcaption>
+      </figure>
+    </div>
+
+    <div class="relative z-[1] mt-10 text-center">
+      <a href="[GOOGLE REVIEW LINK]" target="_blank" rel="noopener noreferrer"
+         class="glow-btn glass-soft inline-flex items-center justify-center gap-2 whitespace-nowrap text-xs tracking-[0.2em] uppercase text-white px-8 py-4 rounded-full hover:bg-white/10 hover:border-white/30 focus-ring">
+        Leave a Google review
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ / POLICIES ============ -->
+<section id="policies" class="relative py-12 lg:py-28 overflow-hidden">
+  <div class="absolute top-10 -right-40 w-[480px] h-[480px] rounded-full bg-white/[0.05] blur-[140px] pointer-events-none"></div>
+
+  <div class="relative max-w-4xl mx-auto px-6 lg:px-10">
+
+    <div class="reveal mb-12">
+      <span class="glass-soft inline-block rounded-full px-4 py-2 text-[11px] tracking-[0.3em] uppercase text-zinc-200">Good to Know</span>
+      <h2 class="mt-6 font-serif text-white text-4xl leading-tight">
+        Policies &amp; <span class="serif-italic text-zinc-300">Questions</span>
+      </h2>
+    </div>
+
+    <div x-data="{ activeAccordion: null }" class="reveal space-y-3">
+
+      <div class="glass rounded-[28px] px-6 sm:px-8">
+        <button @click="activeAccordion = activeAccordion === 1 ? null : 1" class="w-full flex items-center justify-between py-6 text-left focus-ring rounded-full" :aria-expanded="activeAccordion === 1">
+          <span class="text-white text-base sm:text-lg font-light">What is your cancellation policy?</span>
+          <span class="ml-4 shrink-0 w-9 h-9 rounded-full glass-soft flex items-center justify-center transition-transform duration-300" :class="activeAccordion === 1 ? 'rotate-45' : ''">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="accordion-content" :style="activeAccordion === 1 ? 'grid-template-rows:1fr' : 'grid-template-rows:0fr'">
+          <div class="overflow-hidden">
+            <p class="text-zinc-400 text-sm font-light leading-relaxed pb-6 pr-12">If you need to cancel or reschedule, please let us know as early as possible so we can offer your slot to another client. Call or message us and we'll find a new time that suits you.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass rounded-[28px] px-6 sm:px-8">
+        <button @click="activeAccordion = activeAccordion === 2 ? null : 2" class="w-full flex items-center justify-between py-6 text-left focus-ring rounded-full" :aria-expanded="activeAccordion === 2">
+          <span class="text-white text-base sm:text-lg font-light">Can I book hair and nail services together?</span>
+          <span class="ml-4 shrink-0 w-9 h-9 rounded-full glass-soft flex items-center justify-center transition-transform duration-300" :class="activeAccordion === 2 ? 'rotate-45' : ''">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="accordion-content" :style="activeAccordion === 2 ? 'grid-template-rows:1fr' : 'grid-template-rows:0fr'">
+          <div class="overflow-hidden">
+            <p class="text-zinc-400 text-sm font-light leading-relaxed pb-6 pr-12">Yes, many guests pair a colour or cut service with a manicure or pedicure in the same visit. Let us know when booking so we can coordinate timing between departments and avoid any overlap in your chair time.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass rounded-[28px] px-6 sm:px-8">
+        <button @click="activeAccordion = activeAccordion === 3 ? null : 3" class="w-full flex items-center justify-between py-6 text-left focus-ring rounded-full" :aria-expanded="activeAccordion === 3">
+          <span class="text-white text-base sm:text-lg font-light">Do you require a deposit to book?</span>
+          <span class="ml-4 shrink-0 w-9 h-9 rounded-full glass-soft flex items-center justify-center transition-transform duration-300" :class="activeAccordion === 3 ? 'rotate-45' : ''">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="accordion-content" :style="activeAccordion === 3 ? 'grid-template-rows:1fr' : 'grid-template-rows:0fr'">
+          <div class="overflow-hidden">
+            <p class="text-zinc-400 text-sm font-light leading-relaxed pb-6 pr-12">This depends on the service you're booking. Call or message us and we'll confirm whether a deposit is needed when we set up your appointment.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass rounded-[28px] px-6 sm:px-8">
+        <button @click="activeAccordion = activeAccordion === 4 ? null : 4" class="w-full flex items-center justify-between py-6 text-left focus-ring rounded-full" :aria-expanded="activeAccordion === 4">
+          <span class="text-white text-base sm:text-lg font-light">What if I need to arrive with children or a guest?</span>
+          <span class="ml-4 shrink-0 w-9 h-9 rounded-full glass-soft flex items-center justify-center transition-transform duration-300" :class="activeAccordion === 4 ? 'rotate-45' : ''">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="accordion-content" :style="activeAccordion === 4 ? 'grid-template-rows:1fr' : 'grid-template-rows:0fr'">
+          <div class="overflow-hidden">
+            <p class="text-zinc-400 text-sm font-light leading-relaxed pb-6 pr-12">To keep the studio calm for every guest, we kindly ask that you attend your appointment on your own. Our lounge seating is limited and reserved for clients receiving service.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLOSING BANNER (replaces the old "Reserve your chair" box; keeps id="book") ============ -->
+<section id="book" class="relative overflow-hidden">
+  <!-- Decorative scrolling band along the top edge -->
+  <div class="band" aria-hidden="true">
+    <div class="band-track"><span>Hair &middot; Barber &middot; Nails &middot; DRS Hair Studio &middot; Tongaat &middot; Hair &middot; Barber &middot; Nails &middot; DRS Hair Studio &middot; Tongaat &middot; Hair &middot; Barber &middot; Nails &middot; DRS Hair Studio &middot; Tongaat &middot; Hair &middot; Barber &middot; Nails &middot; DRS Hair Studio &middot; Tongaat &middot; </span><span>Hair &middot; Barber &middot; Nails &middot; DRS Hair Studio &middot; Tongaat &middot; Hair &middot; Barber &middot; Nails &middot; DRS Hair Studio &middot; Tongaat &middot; Hair &middot; Barber &middot; Nails &middot; DRS Hair Studio &middot; Tongaat &middot; Hair &middot; Barber &middot; Nails &middot; DRS Hair Studio &middot; Tongaat &middot; </span></div>
+  </div>
+
+  <div class="relative py-24 sm:py-32 lg:py-44">
+    <!-- static wrapper holds the filter; only the inner image animates (prevents mobile flicker) -->
+    <div class="absolute inset-0 z-0 overflow-hidden grayscale contrast-125 opacity-30 pointer-events-none">
+      <img src="images/web/wash-and-styling-area-lg.jpg"
+           srcset="images/web/wash-and-styling-area-sm.jpg 800w, images/web/wash-and-styling-area-lg.jpg 1920w"
+           sizes="100vw" loading="lazy" decoding="async"
+           alt="" class="absolute inset-0 w-full h-full object-cover drift" />
+    </div>
+    <div class="absolute inset-0 z-[1] bg-gradient-to-b from-black via-black/40 to-black pointer-events-none"></div>
+    <div class="hidden lg:block absolute z-[1] top-1/3 left-1/2 -translate-x-1/2 w-[700px] h-[320px] rounded-full bg-white/10 blur-[130px] pointer-events-none"></div>
+
+    <div class="reveal relative z-[2] max-w-6xl mx-auto px-6 lg:px-10 text-center">
+      <h2 class="font-serif text-white leading-[0.95] text-6xl sm:text-7xl lg:text-9xl text-glow">
+        Your chair&rsquo;s <span class="serif-italic text-zinc-300">waiting.</span>
+      </h2>
+      <p class="mt-8 text-zinc-300 font-light max-w-md mx-auto leading-relaxed">
+        Appointments are limited to preserve the quality of every session. We recommend booking two to three weeks in advance.
+      </p>
+      <a data-book href="https://wa.me/27732437062?text=Hi%20DRS%20Hair%20Studio%2C%20I%27d%20like%20to%20schedule%20an%20appointment." target="_blank" rel="noopener noreferrer"
+         class="glow-btn inline-flex items-center gap-3 whitespace-nowrap mt-12 text-sm tracking-[0.25em] uppercase text-black bg-white px-10 py-5 sm:px-14 sm:py-6 rounded-full hover:shadow-[0_0_50px_rgba(255,255,255,0.5)] focus-ring">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="shrink-0"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.43 9.43 0 0 1-4.8-1.32l-.35-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.45-5.02c0-5.2 4.24-9.44 9.45-9.44a9.4 9.4 0 0 1 6.68 2.77 9.38 9.38 0 0 1 2.76 6.68c0 5.21-4.24 9.44-9.44 9.44zm8.04-17.48A11.3 11.3 0 0 0 12.05.7C5.78.7.68 5.8.68 12.06c0 2 .52 3.96 1.52 5.68L.58 23.7l6.1-1.6a11.33 11.33 0 0 0 5.37 1.37h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.03-1.18-5.89-3.33-8.03z"/></svg>Book your chair
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="relative px-4 pt-12 lg:pt-20 pb-8">
+  <!-- Slim footer: hours, address and contact details live on the Visit appointment card -->
+  <div class="glass rounded-[2.5rem] max-w-7xl mx-auto px-6 sm:px-10 py-10">
+    <div class="max-w-md">
+      <p class="font-serif text-2xl text-white mb-3">DRS</p>
+      <p class="text-zinc-400 text-sm font-light leading-relaxed">A monochrome atelier for hair and nail artistry, dedicated to precision, restraint, and considered detail.</p>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-[11px] text-zinc-500 font-light">&copy; 2026 DRS Hair Studio. All rights reserved.</p>
+      <div class="flex items-center gap-6">
+        <a href="#visit" class="text-[11px] text-zinc-500 hover:text-zinc-200 transition-colors focus-ring rounded-sm">Visit</a>
+        <a href="#policies" class="text-[11px] text-zinc-500 hover:text-zinc-200 transition-colors focus-ring rounded-sm">Cancellation Policy</a>
+        <a href="#services" class="text-[11px] text-zinc-500 hover:text-zinc-200 transition-colors focus-ring rounded-sm">Full Menu</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ BOOKING POP-UP ============
+     Opened by any link with data-book (nav, hero, Book pill, "Book this", etc.).
+     Builds a WhatsApp message as the client fills it in; nothing is sent to a server.
+     Logic: Alpine component "bookingModal" in script.js. Number + hours: top of script.js.
+     Without JavaScript, the data-book links still open WhatsApp directly. -->
+<div x-data="bookingModal" x-cloak x-show="isOpen"
+     @open-booking.window="open($event.detail)"
+     @keydown.escape.window="if (isOpen) close()"
+     @focusin.window="if (isOpen && !$refs.panel.contains($event.target)) focusFirst()"
+     x-transition:enter="transition ease-out duration-300"
+     x-transition:enter-start="opacity-0"
+     x-transition:enter-end="opacity-100"
+     x-transition:leave="transition ease-in duration-200"
+     x-transition:leave-start="opacity-100"
+     x-transition:leave-end="opacity-0"
+     class="fixed inset-0 z-[80]">
+  <!-- Only this outer layer uses x-show; the panel's slide-up is a CSS animation (styles.css),
+       so the overlay always fully hides on close and never blocks the page. -->
+
+  <!-- Backdrop: click to close -->
+  <div @click="close()" class="absolute inset-0 bg-black/75 backdrop-blur-sm" aria-hidden="true"></div>
+
+  <div class="relative h-full flex items-end sm:items-center justify-center sm:p-6 pointer-events-none">
+    <div x-ref="panel"
+         @keydown.tab="trapFocus($event)"
+         role="dialog" aria-modal="true" aria-labelledby="booking-title" aria-describedby="booking-desc"
+         class="booking-panel pointer-events-auto w-full sm:max-w-4xl max-h-[92svh] sm:max-h-[90vh] rounded-t-[2rem] sm:rounded-[2rem] flex flex-col overflow-hidden">
+
+      <!-- Header -->
+      <div class="flex items-start justify-between gap-4 px-6 sm:px-8 pt-6 sm:pt-8 pb-5">
+        <div>
+          <p class="text-[11px] tracking-[0.3em] uppercase text-zinc-400">Book via WhatsApp</p>
+          <h2 id="booking-title" class="mt-2 font-serif text-3xl sm:text-4xl text-white">Book your <span class="serif-italic text-zinc-300">chair.</span></h2>
+          <p id="booking-desc" class="mt-2 text-sm text-zinc-400 font-light max-w-md leading-relaxed">Choose a service and a time that suits you. We'll confirm your booking on WhatsApp.</p>
+        </div>
+        <button type="button" @click="close()" class="shrink-0 w-11 h-11 rounded-full glass-soft flex items-center justify-center hover:bg-white/10 focus-ring" aria-label="Close booking form">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- Scrollable body -->
+      <div class="flex-1 overflow-y-auto overscroll-contain px-6 sm:px-8 pb-6" data-lenis-prevent>
+        <div class="grid md:grid-cols-[1.15fr_1fr] gap-8 md:gap-10">
+
+          <!-- Form -->
+          <form @submit.prevent class="space-y-6" novalidate>
+            <div>
+              <label for="bk-service" class="bk-label">Service</label>
+              <select id="bk-service" x-ref="service" x-model="service" class="bk-field" :aria-invalid="(showErrors && !service).toString()">
+                <option value="">Choose a service</option>
+                <optgroup label="Ladies' Hair &amp; Colour">
+                  <option>Cut &amp; Blow-Wave</option>
+                  <option>Movement Blow-Wave &amp; Ringlets</option>
+                  <option>Upstyles</option>
+                  <option>Colour, Roots &amp; Toning</option>
+                  <option>Highlights</option>
+                  <option>Balayage</option>
+                  <option>Ombré</option>
+                  <option>Basin &amp; Intensive Treatments</option>
+                </optgroup>
+                <optgroup label="Gents &amp; Barber">
+                  <option>Fades</option>
+                  <option>Skin / Razor Fade</option>
+                  <option>Scissor Cut</option>
+                  <option>Beard Trim &amp; Shaping</option>
+                  <option>Haircut with Design</option>
+                  <option>Scalp Treatment</option>
+                </optgroup>
+                <optgroup label="Manicures">
+                  <option>Manicure</option>
+                  <option>Gel Hands</option>
+                  <option>Acrylic Overlay</option>
+                  <option>Gelish Dip Overlay</option>
+                  <option>Nail Art</option>
+                  <option>Soak-Off</option>
+                </optgroup>
+                <optgroup label="Pedicures">
+                  <option>Pedicure</option>
+                  <option>Spa Pedicure</option>
+                  <option>Gel Feet</option>
+                  <option>Pedicure &amp; Gel</option>
+                  <option>Foot Peel Treatment</option>
+                  <option>Manicure &amp; Pedicure</option>
+                </optgroup>
+                <optgroup label="Other">
+                  <option>Hair &amp; nails in one visit</option>
+                  <option>Not sure yet, please advise</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <div role="group" aria-labelledby="bk-day-label">
+              <p id="bk-day-label" class="bk-label">Preferred day</p>
+              <div class="flex flex-wrap gap-2" :class="showErrors && day === null && 'bk-group-invalid'">
+                <template x-for="(d, i) in days" :key="d.key">
+                  <button type="button" class="bk-day focus-ring" @click="selectDay(i)"
+                          :disabled="d.disabled" :class="day === i && 'is-active'"
+                          :aria-pressed="(day === i).toString()"
+                          :aria-label="d.disabled ? d.long + ', closed' : d.long">
+                    <span class="block text-xs font-medium" x-text="d.top"></span>
+                    <span class="block text-[11px] mt-0.5 opacity-70" x-text="d.bottom"></span>
+                  </button>
+                </template>
+              </div>
+            </div>
+
+            <div>
+              <label for="bk-time" class="bk-label">Preferred time</label>
+              <select id="bk-time" x-model="time" class="bk-field" :disabled="day === null" :aria-invalid="(showErrors && !time).toString()">
+                <option value="" x-text="day === null ? 'Choose a day first' : 'Choose a time'"></option>
+                <option value="Any time">Any time that day</option>
+                <template x-for="s in slots" :key="s"><option :value="s" x-text="s"></option></template>
+              </select>
+            </div>
+
+            <div>
+              <label for="bk-name" class="bk-label">Your name</label>
+              <input id="bk-name" type="text" x-model="name" autocomplete="name" class="bk-field" placeholder="First name is fine" :aria-invalid="(showErrors && !name.trim()).toString()">
+            </div>
+
+            <div>
+              <label for="bk-note" class="bk-label">Note <span class="normal-case tracking-normal text-zinc-500">(optional)</span></label>
+              <textarea id="bk-note" x-model="note" rows="3" class="bk-field resize-none" placeholder="E.g. your hair length, a style you like, or a second service"></textarea>
+            </div>
+          </form>
+
+          <!-- Live WhatsApp-style preview -->
+          <div class="md:sticky md:top-0 self-start">
+            <p class="bk-label">Message preview</p>
+            <div class="wa-preview rounded-[1.75rem] overflow-hidden border border-white/10">
+              <div class="flex items-center gap-3 px-4 py-3 bg-white/[0.06] border-b border-white/10">
+                <img src="redrshairsaloncode/logoWithoutBackground.png" alt="" class="w-9 h-9 rounded-full bg-black object-contain" />
+                <div>
+                  <p class="text-sm text-white">DRS Hair Studio</p>
+                  <p class="text-[11px] text-zinc-400" x-text="displayNumber"></p>
+                </div>
+              </div>
+              <div class="wa-chat px-4 py-6 min-h-[240px] flex flex-col items-end">
+                <div class="wa-bubble">
+                  <p class="whitespace-pre-line text-sm leading-relaxed" x-text="message"></p>
+                  <p class="mt-1.5 flex items-center justify-end gap-1 text-[11px] text-zinc-500">
+                    <span x-text="clock"></span>
+                    <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 6 4 9 10 2"/><polyline points="6 9 7 10 15 1"/></svg>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Footer: send -->
+      <div class="border-t border-white/10 px-6 sm:px-8 py-4 flex flex-col-reverse sm:flex-row sm:items-center gap-3 sm:justify-between">
+        <div class="space-y-1.5">
+          <p class="text-xs text-zinc-400 font-light" aria-live="polite"
+             x-text="ready ? 'Opens WhatsApp with your message ready to send.' : (showErrors ? 'Still needed: ' + missing.join(', ') + '.' : 'Fill in the details above to send your request.')"></p>
+          <!-- Unstructured option: opens the same WhatsApp chat with just a greeting -->
+          <a :href="chatUrl" target="_blank" rel="noopener noreferrer" @click="setTimeout(() => close(), 300)"
+             class="inline-flex items-center gap-1.5 text-xs text-white underline underline-offset-4 decoration-white/30 hover:decoration-white focus-ring rounded-sm">
+            Rather just chat? Message us on WhatsApp
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+        <a :href="ready ? waUrl : '#'" target="_blank" rel="noopener noreferrer" @click="send($event)"
+           :aria-disabled="(!ready).toString()" :class="!ready && 'opacity-50'"
+           class="glow-btn inline-flex items-center justify-center gap-2 whitespace-nowrap text-xs tracking-[0.2em] uppercase text-black bg-white px-7 py-4 rounded-full hover:shadow-[0_0_30px_rgba(255,255,255,0.4)] focus-ring">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="shrink-0"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.43 9.43 0 0 1-4.8-1.32l-.35-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.45-5.02c0-5.2 4.24-9.44 9.45-9.44a9.4 9.4 0 0 1 6.68 2.77 9.38 9.38 0 0 1 2.76 6.68c0 5.21-4.24 9.44-9.44 9.44zm8.04-17.48A11.3 11.3 0 0 0 12.05.7C5.78.7.68 5.8.68 12.06c0 2 .52 3.96 1.52 5.68L.58 23.7l6.1-1.6a11.33 11.33 0 0 0 5.37 1.37h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.03-1.18-5.89-3.33-8.03z"/></svg>
+          Send on WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script defer src="script.js"></script>
+<!-- Alpine loads after script.js so the booking pop-up component is registered before Alpine starts -->
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</body>
+</html>
